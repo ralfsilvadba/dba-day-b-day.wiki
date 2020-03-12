@@ -10,10 +10,11 @@ NAME                           STATE    LABEL                           PATH    
 DG_REDO_0000                   NORMAL   FD_REDO_DISK_00                 /dev/oracleasm/disks/FD_REDO_DISK_00               MEMBER
 DG_ARCH_0000                   NORMAL   FD_ARCH_DISK_00                 /dev/oracleasm/disks/FD_ARCH_DISK_00               MEMBER
 DG_DATA_0000                   NORMAL   FD_DATA_DISK_00                 /dev/oracleasm/disks/FD_DATA_DISK_00               MEMBER
-
 ```
 
+
 O padrão para label de disco segue a seguinte divisão, os dois primeiros caracteres definem o tipo de disco, os quatro caracteres após o primeiro underscore definem o objetivo daquele disco, após o segundo underscore utilizo a palavra "DISK" para afimar que se trata de um disco e por final temos a numeração do disco.
+
 
 ```
 Qual tipo de disco esta apresentado?
