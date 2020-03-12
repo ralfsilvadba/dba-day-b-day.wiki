@@ -1,4 +1,4 @@
-A padronização dos ambientes é um fator de extrema importância, que tem a finalidade de facilitar a administração, manutenção e quem sabe até futuras migrações portanto estou deixando aqui quais são os padrões que eu defini para tal fato.
+A padronização dos ambientes é um fator de extrema importância, que tem a finalidade de facilitar a administração, manutenção e quem sabe até futuras migrações, portanto estou deixando aqui quais são os padrões que eu defini para tal fato.
 
 #### ASM - Discos
 
