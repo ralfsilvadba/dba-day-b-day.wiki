@@ -25,6 +25,8 @@ ALTER SYSTEM SET RECYCLEBIN=ON SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET SESSIONS=600 SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET USE_LARGE_PAGES=ONLY SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET WORKAREA_SIZE_POLICY=AUTO SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET MEMORY_MAX_TARGET SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET MEMORY_TARGET SCOPE=SPFILE SID='*';
 ```
 
 #### 2. Estatísticas de I/O
@@ -202,9 +204,57 @@ ALTER DATABASE FORCE LOGGING;
 
 Esta configuração depende de cada versão de sistema operacional utilizado no seu ambiente, então estou deixando aqui o método que eu utilizo para efetuar esta configuração.
 
-Utilizo a formula abaixo para calcular quantas paginas tenho que alocar no HugePages sem ultrapassar 75% da memória física total disponível no host, para efetuar o cálculo eu converto todos os valores para bytes.
+Utilizo a formula abaixo para calcular quantas paginas tenho que alocar no HugePages sem ultrapassar 75% da memória física total disponível no host, para efetuar o cálculo eu converto todos os valores para bytes. Estou considerando aqui também que cada página tem um tamanho de 2048 kB
 
 ```
 SGA + PGA + (Número de processos * 25 MB)
-8 GB + 2 GB + (300 * 50 ) = 17.5 GB
+8 GB + 2 GB + (300 * 50 ) = 18 GB
+```
+
+Para efetuar a configuração eu arredondei o cálculo acima para 18 GB sendo assim podemos dividir este valor por dois e configurar os arquivos necessários no Oracle Linux 7. Um ponto importante, é necessário desabilitar o transparent hugepages para tal feito acessamos o arquivo "/etc/default/grub" com o usuãrio "root" e no parâmetro "GRUB_CMDLINE_LINUX" adicionamos o seguinte texto "transparent_hugepage=never" como demonstro abaixo
+
+```
+18 GB / 2048 kB = 9000
+
+vi /etc/sysctl.conf
+
+vm.nr_hugepages = 9000
+
+vi /etc/security/limits.conf --Adicionar no final do arquivo
+
+oracle  hard    memlock 18432000
+oracle  soft    memlock 18432000
+
+vi /etc/default/grub
+
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR="$(sed 's, release .*$,,g' /etc/system-release)"
+GRUB_DEFAULT=saved
+GRUB_DISABLE_SUBMENU=true
+GRUB_TERMINAL_OUTPUT="console"
+GRUB_CMDLINE_LINUX="crashkernel=auto rd.lvm.lv=sisOperacional/root rd.lvm.lv=sisOperacional/swap rd.lvm.lv=sisOperacional/usr rhgb quiet transparent_hugepage=never numa=off"
+GRUB_DISABLE_RECOVERY="true"
+
+```
+
+#### 9. Catalogo de backup
+
+Neste ponto eu cadastro a entrada do catalogo de backup no arquivo de tnsnames do usuário oracle e registro o banco de dados no mesmo
+
+```
+vi $ORACLE_HOME/network/admin/tnsnames.ora
+
+CATALOG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = dbcatalog.example)(PORT = 1521))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = catalog)
+    )
+  )
+
+rman target / catalog catalog/catalog@CATALOG
+
+rman> register database;
+
 ```
