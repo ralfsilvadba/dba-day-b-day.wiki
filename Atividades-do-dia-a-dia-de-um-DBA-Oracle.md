@@ -1,1 +1,1 @@
-teste
+Esta pagina tem como objetivo deixar registrado os processos executados no meu dia-a-dia como DBA Oracle para que assim seja mais fácil compartilhar o meu conhecimento e expor de maneira informal a minha visão sobre administração de banco de dados.
