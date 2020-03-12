@@ -1,6 +1,4 @@
-Olá,
-
-Estou deixando nesta páginas quais são as atividades efetuadas em um banco de dados após a sua criação com o utilitário DBCA. Não irei entrar aqui em discussão sobre o que cada parâmetro causa de impacto na configuração, após esta configuração é necessário reiniciar o banco de dados. Todos os pontos citados aqui devem ser executado com o usuário SYS.
+Estou deixando aqui nesta página quais são as atividades que no meu ponto de vista julgo necessário efetuar a configuração após a criação do banco de dados usando o utilitário DBCA. Lembrando que, a configuração mostrada aqui não é uma recomendação, apenas demonstro quais são os pontos importantes para a minha administração.
 
 #### 1. Parâmetros
 ```
@@ -20,13 +18,16 @@ ALTER SYSTEM SET FAST_START_PARALLEL_ROLLBACK=LOW SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET JOB_QUEUE_PROCESSES=100 SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET OPEN_CURSORS=500 SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET PARALLEL_DEGREE_POLICY=MANUAL SCOPE=SPFILE SID='*';
-ALTER SYSTEM SET PROCESSES=800 SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET PROCESSES=300 SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET RECYCLEBIN=ON SCOPE=SPFILE SID='*';
-ALTER SYSTEM SET SESSIONS=600 SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET SESSIONS=400 SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET USE_LARGE_PAGES=ONLY SCOPE=SPFILE SID='*';
 ALTER SYSTEM SET WORKAREA_SIZE_POLICY=AUTO SCOPE=SPFILE SID='*';
-ALTER SYSTEM SET MEMORY_MAX_TARGET SCOPE=SPFILE SID='*';
-ALTER SYSTEM SET MEMORY_TARGET SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET MEMORY_MAX_TARGET=0 SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET MEMORY_TARGET=0 SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET SGA_MAX_SIZE=8G SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET SGA_TARGET=8G SCOPE=SPFILE SID='*';
+ALTER SYSTEM SET PGA_AGGREGATE_TARGET=2G SCOPE=SPFILE SID='*';
 ```
 
 #### 2. Estatísticas de I/O
@@ -258,3 +259,5 @@ rman target / catalog catalog/catalog@CATALOG
 rman> register database;
 
 ```
+
+Após toda a configuração realizada acima é necessário reiniciar o banco de dados e o servidor.
