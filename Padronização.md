@@ -83,4 +83,5 @@ TS_MGMT_00                ONLINE                1,024.00
 
 ```
 
+
 É de suma importância tentar manter esse padrões tanto em produção quanto em ambientes de Dev/QAs para facilitar por exemplo um restore que deve ser efetuado, onde nesse cenário padronizado não temos o retrabalho de renomear os arquivos. Possibilitando também restaurar qualquer banco de dados em qualquer servidor somente redimensionando os recursos já existentes e também não menos importante, facilitar a manutenção automatizada.
