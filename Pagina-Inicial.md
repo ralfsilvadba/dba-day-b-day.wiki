@@ -1,1 +1,0 @@
-[Atividades básicas de pós criação de uma banco de dados utilizando o DBCA](dba-day-b-day/Atividades-básicas-de-pós-criação-de-uma-banco-de-dados-utilizando-o-DBCA)
