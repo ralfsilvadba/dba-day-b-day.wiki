@@ -230,3 +230,7 @@ You can find the log of this install session at:
  /u01/app/oraInventory/logs/InstallActions2020-03-30_02-00-18PM/installActions2020-03-30_02-00-18PM.log
 Successfully Setup Software.
 ```
+
+#### Arquivos
+[db_response](https://github.com/ralfsilvadba/dba-day-b-day/blob/master/responsefile/db_response.rsp) e 
+[grid_response](https://github.com/ralfsilvadba/dba-day-b-day/blob/master/responsefile/grid_response.rsp)
