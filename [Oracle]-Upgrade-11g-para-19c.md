@@ -104,7 +104,7 @@ CREATE PUBLIC DATABASE LINK OMIGTTS CONNECT TO SYSTEM IDENTIFIED BY ORACLE USING
 ````
 Executar script gerado em Origem > Database > Configuração > 1.1
 ````
-1.2 Efetuar deploy e configurar a proc de clone dos datafiles
+1.2 Efetuar deploy e configurar a proc de clone dos datafiles, para mais informações clique [aqui](https://github.com/ralfsilvadba/dba-day-b-day/tree/master/scripts/migration_datafile)
 ````
 INSERT INTO CONTROL_MIGRATION(ID_MIGRATION,S_DIRECTORY,D_DIRECTORY,S_DATABASE_LINK,NR_LOCK_FILES) VALUES(1,'S_DIRECTORY','D_DIRECTORY','OMIGTTS',3);
 
