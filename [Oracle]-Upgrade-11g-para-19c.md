@@ -1,3 +1,7 @@
+Esse passo-a-passo tem o objetivo de demonstrar uma técnica utilizada para migrar banco de dados Oracle 11g para 19c, existem outras diversas maneiras de se efetuar este procedimento, essa foi a técnica escolhida e abordada por melhor se adaptar ao meu cenário atual.
+
+
+
 Em construção.
 --Origem
 S.O
