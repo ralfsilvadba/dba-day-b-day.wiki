@@ -26,7 +26,7 @@ Banco de dados
 2. Executar os DDLs de usuários e roles gerados na origem;
 3. Configurar a procedure de copia de arquivos de dados, para mais informações clique [aqui](https://github.com/ralfsilvadba/dba-day-b-day/tree/master/scripts/migration_datafile);
 4. Executar a procedure para copiar os arquivos de dados;
-5. Gerar o parfile para importa os metadados das tablespaces ;
+5. Importar os metadados das tablespaces;
 6. Alter as tablespaces de Read Only para Read Write;
 7. Executar script de configuração de default tablespace e quotas;
 8. Importar os metadados dos usuários utilizando NETWORK_LINK;
@@ -155,7 +155,7 @@ COMMIT;
 sqlplus -s / as sysdba @proc_migra_datafile &
 
 ````
-5. Gerar o parfile para importa os metadados das tablespaces
+5. Importa os metadados das tablespaces
 ````
 SET SERVEROUTPUT ON
 DECLARE
