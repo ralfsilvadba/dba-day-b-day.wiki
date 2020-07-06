@@ -43,7 +43,7 @@ WHERE  F.FILE#=I.FILE_NO;
 Consultar qual a quantidade de discos disponíveis no ambiente, o resultado da consulta será utilizado como parâmetro do pacote "DBMS_RESOURCE_MANAGER.CALIBRATE_IO" para coletar as estatísticas
 
 ```
-SELECT COUNT(*) FROM V$ASM_DISKGROUP;
+SELECT COUNT(*) FROM V$ASM_DISK;
 ```
 
 Executar a coleta informando a quantidade atual de discos e o máximo de latência aceita
