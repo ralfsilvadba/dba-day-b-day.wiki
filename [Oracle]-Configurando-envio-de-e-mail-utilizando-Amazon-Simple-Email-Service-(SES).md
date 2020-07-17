@@ -69,7 +69,7 @@ end;
 ````
 
 #### 7. Testar a implementação
-Para testar a implementação irei utilizar um bloco anônimo encontrado em um post do Jared Still no blog da Pythian, o link do post também pode ser encontrado na referência deste procedimento. Neste passo necessitamos saber as credenciais de acesso, host do e-mail, caminho onde se encontra a Wallet criada e sua senha.
+Para testar a implementação irei utilizar um bloco anônimo encontrado em um post do Jared Still no blog da Pythian, o link do post também pode ser encontrado na referência deste procedimento. Neste passo necessitamos saber as credenciais de acesso, host do e-mail, caminho onde se encontra a Wallet e sua senha.
 ````
 —-prototype for utl_smtp usage with Amazon AWS SES (Simple Email Service)
 —-Basics on How to use UTL_SMTP (Doc ID 106513.1)
